@@ -1,0 +1,7 @@
+node_modules/
+.env
+.DS_Store
+data/events.json
+data/events.json.tmp
+.env.*
+!.env.example

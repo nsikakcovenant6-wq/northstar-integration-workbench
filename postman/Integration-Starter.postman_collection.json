@@ -1,0 +1,185 @@
+{
+  "info": {
+    "name": "Integration Starter API",
+    "description": "Northstar integration engineering workbench: local demo APIs, catalogue validation, search diagnostics and optional Constructor adapter.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "adminToken",
+      "value": "replace-with-INTEGRATION_ADMIN_TOKEN"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Search products",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/search?term=boot&sort_by=price_asc"
+      }
+    },
+    {
+      "name": "Search with facets",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/search?term=trail&filters%5Bcategory%5D=Shoes&filters%5Bcolor%5D=Black"
+      }
+    },
+    {
+      "name": "Price range and pagination",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/search?min_price=50&max_price=150&page=2&num_results_per_page=12"
+      }
+    },
+    {
+      "name": "Invalid sort",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/search?sort_by=unknown"
+      }
+    },
+    {
+      "name": "Record search event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"type\":\"search\",\"term\":\"rain jacket\"}"
+        },
+        "url": "{{baseUrl}}/api/events"
+      }
+    },
+    {
+      "name": "Record result click",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"type\":\"result_click\",\"term\":\"rain jacket\",\"item_id\":\"NS-001\",\"position\":1}"
+        },
+        "url": "{{baseUrl}}/api/events"
+      }
+    },
+    {
+      "name": "Invalid click event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"type\":\"result_click\",\"term\":\"rain jacket\"}"
+        },
+        "url": "{{baseUrl}}/api/events"
+      }
+    },
+    {
+      "name": "Retrieve recent events",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/events?limit=20"
+      }
+    },
+    {
+      "name": "Catalogue summary",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/catalogue/summary"
+      }
+    },
+    {
+      "name": "Catalogue validation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/api/catalogue/validate"
+      }
+    },
+    {
+      "name": "Constructor payload preview",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/catalogue/constructor-export"
+      }
+    },
+    {
+      "name": "Zero-result search diagnostics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/diagnostics/search?term=waterproof%20backpack"
+      }
+    },
+    {
+      "name": "Constructor configuration status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/constructor/status"
+      }
+    },
+    {
+      "name": "Constructor live search (requires key + security token)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/constructor/search?term=trail%20shoe&i=visitor-id-from-beacon&s=1"
+      }
+    },
+    {
+      "name": "Upload catalogue to Constructor test index (requires credentials, live HTTPS site URL and admin token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-integration-admin-token",
+            "value": "{{adminToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/api/constructor/catalog-upload"
+      }
+    }
+  ]
+}

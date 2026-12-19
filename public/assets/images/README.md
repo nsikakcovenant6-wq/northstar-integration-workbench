@@ -1,0 +1,1 @@
+Place locally licensed product photography and portfolio screenshots in this folder. The current hero uses a lightweight CSS 3D composition and a canvas particle field, so no external 3D model download is required.
